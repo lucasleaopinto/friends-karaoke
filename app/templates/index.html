@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Karaokê - Tela Inicial
+{% endblock %}
+
+{% block content %}
+<h2>Bem-vindo ao Karaokê dos Amigos!!</h2>
+<p>Escaneie o QR code abaixo para buscar músicas a na fila.</p>
+<img src="{{ url_for('static',filename='qr_code.png') }}" alt="QRCode">
+
+{% endblock %}

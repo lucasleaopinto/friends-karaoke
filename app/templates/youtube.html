@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %} Reprodutor de Vidos {% endblock %}
+
+{% block content %}
+<h2>Reprodutor de Videos</h2>
+<form method="POST" action="/youtube/download">
+    <label for="video_url">URL do Video:</label>
+    <input type="text" id="video_url" name="video_url" required>
+    <button type="submit">Baixar Video</button>
+</form>
+
+{% if video_url %}
+    <h3><Video> Baixado:</Video></h3>
+    <video controls>
+        <source src="{{ video_url }}" type="video/mp4">
+        Seu navegador nao suporta reproducao de video.
+    </video>
+{% endif %}
+{% endblock %}

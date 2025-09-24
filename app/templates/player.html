@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Karaokê - Player
+{% endblock%}
+
+{% block content %}
+<h1>Player</h1>
+<!-- Player do youtube-->
+<div id="player-container">
+    <iframe id="youtube-player"
+            width="560"
+            height="315"
+            src=""
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+
+    </iframe>
+</div>
+
+<!--Controle -->
+<button id="next-button">Próxima Música</button>
+
+<!--Lista de Reprodução -->
+<h2>Próximas Músicas</h2>
+<ul id="video-queue">
+    <!--Preenchida pelo script-->
+</ul>
+
+
+
+
+<!-- {% if current_song %}
+<p><strong>Música Atual:</strong> {{ current_song }}</p>
+    <audio id="audio-player" controls>
+        <source id="audio-source" src="" type="audio/mpeg">
+        Seu Navegador não suporta o player de audio
+    </audio>
+{% else %}
+<p>Não a Música a fila.</p>
+{% endif %}
+
+<h3>Próximas Músicas</h3>
+<ul>
+    {% for song in queue %}
+    <li>{{ song['title'] }}</li>
+    {% endfor %}
+</ul> -->
+<div id="player"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/player_script.js') }}"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+{% endblock %}

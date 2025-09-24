@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Karaokê - Busca de Músicas
+{% endblock%}
+
+{% block content %}
+<h2>Buscar Músicas</h2>
+
+<form method="POST" action="/search">
+    <label for="query">Nome da música:</label>
+    <input type="text" id="query" name="query" required>
+    <button type="submit">Buscar</button>
+</form>
+
+{% if results %}
+<h3>Resultado da busca:</h3>
+
+<ul>
+    {% for song in results %}
+
+    <li>{{ song['title'] }}
+        <!-- <form method="POST" action="/add_to_queue" style="display: inline;">
+            <input type="hidden" name="song" value="{{ song }}">
+            <button type="submit">adicionar à fila</button>
+        </form> -->
+
+        <form style="display: inline;">
+            <input type="hidden" name="song" value="{{ song }}">
+            <button type="button" class="add-to-queue-btn">adicionar à fila</button>
+
+        </form>
+    </li>
+
+    {% endfor %}
+</ul>
+
+{% endif %}
+{% endblock %}
+
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+
+{% endblock %}
